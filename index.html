@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MICROBOX | RESOURCES — คู่มือการใช้งาน MicroBox Cloud VPS</title>
+  <meta name="description" content="ศูนย์รวมขั้นตอนและคู่มือการใช้งาน MicroBox Cloud VPS — เริ่มต้นใช้งาน ต่ออายุ แจ้งปัญหา และข้อควรระวังด้านความปลอดภัย" />
+  <meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+
+  <!-- Open Graph / Social Share Preview (วางไฟล์ og.png ไว้โฟลเดอร์เดียวกับหน้าเว็บ) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MicroBox Cloud VPS" />
+  <meta property="og:title" content="MICROBOX | RESOURCES — คู่มือการใช้งาน MicroBox Cloud VPS" />
+  <meta property="og:description" content="ศูนย์รวมขั้นตอนเริ่มต้นใช้งาน ต่ออายุ VPS แจ้งปัญหา และข้อควรระวังด้านความปลอดภัย — Your Server. Your Control." />
+  <meta property="og:image" content="https://microbox-vps.github.io/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MICROBOX RESOURCES — ศูนย์รวมขั้นตอนและคู่มือการใช้งาน MicroBox Cloud VPS" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MICROBOX | RESOURCES — คู่มือการใช้งาน MicroBox Cloud VPS" />
+  <meta name="twitter:description" content="ศูนย์รวมขั้นตอนเริ่มต้นใช้งาน ต่ออายุ VPS แจ้งปัญหา และข้อควรระวังด้านความปลอดภัย" />
+  <meta name="twitter:image" content="https://microbox-vps.github.io/og.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f7f7;
+      --surface: #f7f7f7;
+      --fg: #1a1a1a;
+      --mut: #666666;
+      --line: #dddddd;
+      --hot-bg: #1a1a1a;
+      --hot-fg: #ffffff;
+      --hot-mut: #bbbbbb;
+      --hot-line: #444444;
+      --code-bg: #1a1a1a;
+      --code-fg: #f7f7f7;
+      --hover-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+      --btn-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+      --glow-color: rgba(26, 26, 26, 0.25);
+      --font-sans: "IBM Plex Sans Thai", system-ui, -apple-system, sans-serif;
+      --font-mono: "IBM Plex Mono", "IBM Plex Sans Thai", monospace;
+      --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #121212;
+      --surface: #121212;
+      --fg: #ededed;
+      --mut: #a3a3a3;
+      --line: #333333;
+      --hot-bg: #ededed;
+      --hot-fg: #121212;
+      --hot-mut: #555555;
+      --hot-line: #cccccc;
+      --code-bg: #000000;
+      --code-fg: #ededed;
+      --hover-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+      --btn-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+      --glow-color: rgba(237, 237, 237, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.75;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .w {
+      width: 100%;
+      max-width: 1040px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* Typography */
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mut);
+    }
+
+    h1, h2, h3, h4, p, ul, ol {
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7.5vw, 72px);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 500;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    /* Section Kicker */
+    .kick {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mut);
+    }
+
+    .kick .bar {
+      display: inline-block;
+      width: 60px;
+      height: 1px;
+      background-color: var(--line);
+      flex-shrink: 0;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.45s var(--ease-soft), border-color 0.45s var(--ease-soft);
+    }
+
+    /* Smooth top scroll progress hairline */
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background-color: var(--fg);
+      transition: width 0.08s linear, background-color 0.45s var(--ease-soft);
+      pointer-events: none;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 67px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--fg);
+      fill: none;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--mut);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--fg);
+      font-size: 17px;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--fg);
+    }
+
+    .theme-btn.spinning .theme-glyph {
+      display: inline-block;
+      animation: spin 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(-180deg) scale(0.5); }
+      to { transform: rotate(-360deg) scale(1); }
+    }
+
+    /* Dropdown Menu (<details>) */
+    details.menu summary {
+      list-style: none;
+    }
+    details.menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .menu-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 68px;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--line);
+      z-index: 39;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
+      animation: menuSlide 0.32s var(--ease-silk) forwards;
+      transform-origin: top center;
+    }
+
+    @keyframes menuSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1px;
+      background-color: var(--line);
+      border-inline: 1px solid var(--line);
+    }
+
+    .menu-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--bg);
+      padding: 16px 20px;
+      font-size: 15px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .menu-link:hover {
+      background-color: var(--fg);
+      color: var(--bg);
+    }
+
+    .menu-link:hover .mono {
+      color: var(--bg);
+      opacity: 0.7;
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: 72px 56px;
+    }
+
+    .hero-sub {
+      max-width: 640px;
+      color: var(--mut);
+      font-size: clamp(16px, 2.2vw, 19px);
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Buttons matching MicroBox */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--fg);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-primary {
+      background-color: var(--fg);
+      color: var(--bg);
+      animation: glow 2.8s ease-in-out infinite;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
+      transform: translateX(-100%);
+      animation: shine 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--btn-shadow);
+    }
+
+    @keyframes shine {
+      0%, 55% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 0 0 transparent; }
+      50% { box-shadow: 0 0 0 6px var(--glow-color); }
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--fg);
+      background-image: linear-gradient(var(--fg), var(--fg));
+      background-repeat: no-repeat;
+      background-position: left center;
+      background-size: 0% 100%;
+      transition: background-size 0.38s cubic-bezier(0.65, 0, 0.35, 1), color 0.3s ease, transform 0.2s ease, gap 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-size: 100% 100%;
+      color: var(--bg);
+      gap: 15px;
+    }
+
+    .btn-secondary .arrow {
+      display: inline-block;
+      animation: nudge 1.8s ease-in-out infinite;
+    }
+
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+
+    .btn-inverted {
+      background-color: var(--hot-fg);
+      color: var(--hot-bg);
+      border-color: var(--hot-fg);
+    }
+
+    .btn-inverted:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--btn-shadow);
+    }
+
+    /* Quick Navigation / Index Tiles */
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background-color: var(--line);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .index-tile {
+      background-color: var(--bg);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 168px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .index-tile:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--hover-shadow);
+      z-index: 2;
+      border-color: var(--fg);
+    }
+
+    .index-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .index-tile-title {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .index-tile-desc {
+      font-size: 14px;
+      color: var(--mut);
+      margin-bottom: 0;
+    }
+
+    /* Progress Bar Strip */
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+      margin-top: 24px;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background-color: var(--line);
+      max-width: 220px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--fg);
+      transition: width 0.3s ease;
+    }
+
+    .text-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--mut);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .text-btn:hover {
+      color: var(--fg);
+      border-color: var(--fg);
+    }
+
+    /* Sections */
+    section.block {
+      border-top: 1px solid var(--line);
+      padding-block: 68px;
+      scroll-margin-top: 68px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-head p {
+      color: var(--mut);
+      max-width: 560px;
+      margin-bottom: 0;
+    }
+
+    .section-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: var(--mut);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      white-space: nowrap;
+    }
+
+    /* Signature 1px Grid for Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background-color: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .steps-grid.cols-5 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .step-card {
+      background-color: var(--bg);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 168px;
+      cursor: pointer;
+      transition: transform 0.38s var(--ease-silk), box-shadow 0.38s var(--ease-silk), background-color 0.38s var(--ease-soft), color 0.38s var(--ease-soft);
+      position: relative;
+      text-align: left;
+      border: none;
+      width: 100%;
+      color: inherit;
+      font-family: inherit;
+      will-change: transform;
+    }
+
+    .step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--hover-shadow);
+      z-index: 2;
+    }
+
+    .step-card:active {
+      transform: translateY(-2px) scale(0.985);
+      transition-duration: 0.14s;
+    }
+
+    .step-card.is-done {
+      background-color: var(--hot-bg);
+      color: var(--hot-fg);
+    }
+
+    .step-card.is-done .mono,
+    .step-card.is-done .step-note {
+      color: var(--hot-mut);
+    }
+
+    .step-card.is-done .check-box {
+      border-color: var(--hot-fg);
+      background-color: var(--hot-fg);
+      color: var(--hot-bg);
+    }
+
+    .step-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      width: 100%;
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .step-note {
+      font-size: 14px;
+      color: var(--mut);
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    .step-card-spacer {
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 26px 22px;
+      border: none;
+    }
+
+    /* Inverted Security Block (.hot aesthetic) */
+    .security-box {
+      background-color: var(--hot-bg);
+      color: var(--hot-fg);
+      border: 1px solid var(--hot-line);
+      padding: 40px 32px;
+    }
+
+    .security-box .kick {
+      color: var(--hot-mut);
+    }
+
+    .security-box .kick .bar {
+      background-color: var(--hot-line);
+    }
+
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background-color: var(--hot-line);
+      border: 1px solid var(--hot-line);
+      margin-top: 28px;
+    }
+
+    .security-item {
+      background-color: var(--hot-bg);
+      padding: 24px 20px;
+    }
+
+    .security-item .mono {
+      color: var(--hot-mut);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .security-item h3 {
+      color: var(--hot-fg);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .security-item p {
+      color: var(--hot-mut);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* Accordion Docs (Ticket Templates) */
+    .doc-list {
+      margin-top: 24px;
+    }
+
+    details.doc {
+      border: 1px solid var(--line);
+      margin-top: -1px;
+      background-color: var(--bg);
+      transition: border-color 0.2s ease;
+    }
+
+    details.doc[open] {
+      border-color: var(--fg);
+      position: relative;
+      z-index: 2;
+    }
+
+    details.doc summary {
+      list-style: none;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    details.doc summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.doc summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--mut);
+      flex-shrink: 0;
+    }
+
+    details.doc[open] summary::after {
+      content: "−";
+      color: var(--fg);
+    }
+
+    .doc-body {
+      padding: 0 24px 24px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      animation: docFade 0.38s var(--ease-silk) both;
+    }
+
+    @keyframes docFade {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    details.doc summary::after {
+      transition: transform 0.3s var(--ease-silk), color 0.25s ease;
+    }
+
+    details.doc[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .doc-body p {
+      font-size: 15px;
+      color: var(--mut);
+      margin-bottom: 14px;
+    }
+
+    pre.template-code {
+      margin: 0 0 14px;
+      padding: 18px 20px;
+      background-color: var(--code-bg);
+      color: var(--code-fg);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.8;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: transparent;
+      border: 1px solid var(--fg);
+      color: var(--fg);
+      padding: 9px 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--fg);
+      color: var(--bg);
+    }
+
+    /* Missing Ticket / Contact Box */
+    .contact-card {
+      border: 1px solid var(--fg);
+      padding: 36px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .contact-copy {
+      max-width: 560px;
+    }
+
+    .contact-copy h2 {
+      font-size: clamp(24px, 3.8vw, 34px);
+      margin-bottom: 10px;
+    }
+
+    .contact-copy p {
+      color: var(--mut);
+      margin-bottom: 0;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding-block: 36px;
+      margin-top: 12px;
+    }
+
+    .foot-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    .foot-tagline {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-top: 6px;
+      margin-bottom: 0;
+    }
+
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--mut);
+    }
+
+    .foot-links a:hover {
+      color: var(--fg);
+      text-decoration: underline;
+    }
+
+    /* Scroll Reveal with silky stagger */
+    .rv {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.78s var(--ease-silk), transform 0.78s var(--ease-silk);
+    }
+
+    .rv.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .rv .step-card {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .rv.in .step-card {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.62s var(--ease-silk) var(--stagger, 0ms),
+                  transform 0.62s var(--ease-silk) var(--stagger, 0ms),
+                  box-shadow 0.38s var(--ease-silk),
+                  background-color 0.38s var(--ease-soft),
+                  color 0.38s var(--ease-soft);
+    }
+
+    .rv.in .step-card:hover {
+      transform: translateY(-5px);
+      transition-delay: 0ms;
+    }
+
+    .rv.in .step-card:active {
+      transform: translateY(-2px) scale(0.985);
+      transition-delay: 0ms;
+    }
+
+    /* Check micro-bounce */
+    .step-card.is-done .check-box {
+      animation: checkPop 0.32s var(--ease-silk);
+    }
+
+    @keyframes checkPop {
+      0% { transform: scale(0.75); }
+      65% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    /* Subtle brand cube hover spin */
+    .brand-mark svg {
+      transition: transform 0.55s var(--ease-silk);
+    }
+
+    .brand:hover .brand-mark svg {
+      transform: rotate(12deg) scale(1.06);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--fg);
+      color: var(--bg);
+      padding: 12px 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      border: 1px solid var(--fg);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .index-grid,
+      .steps-grid,
+      .steps-grid.cols-5,
+      .security-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .step-card-spacer {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .w {
+        padding-inline: 18px;
+      }
+      .hero {
+        padding-block: 48px 36px;
+      }
+      section.block {
+        padding-block: 48px;
+      }
+      .index-grid,
+      .steps-grid,
+      .steps-grid.cols-5,
+      .security-grid {
+        grid-template-columns: 1fr;
+      }
+      .security-box,
+      .contact-card {
+        padding: 26px 20px;
+      }
+      .hero-actions .btn,
+      .contact-actions .btn {
+        width: 100%;
+      }
+      .brand-sub {
+        font-size: 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rv {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .btn-primary,
+      .btn-primary::after,
+      .btn-secondary .arrow,
+      .menu-panel,
+      .doc-body,
+      .step-card.is-done .check-box {
+        animation: none;
+      }
+      .rv .step-card {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="w nav">
+      <a href="#top" class="brand" aria-label="MicroBox Resources หน้าแรก">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" stroke-width="1.8" stroke-linejoin="miter">
+            <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" />
+            <polyline points="4,10 16,17 28,10" />
+            <line x1="16" y1="17" x2="16" y2="29" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">MicroBox</span>
+          <span class="brand-sub">RESOURCES · BKK / TH</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn theme-btn" type="button" aria-label="สลับธีม" title="สลับโหมดสว่าง / มืด">
+          <span class="theme-glyph">◐</span>
+        </button>
+
+        <details id="navMenu" class="menu">
+          <summary class="icon-btn" aria-label="เปิดเมนูนำทาง">≡</summary>
+          <div class="menu-panel">
+            <div class="w">
+              <div class="menu-grid">
+                <a class="menu-link" href="#start"><span>01. เริ่มต้นใช้งาน VPS</span><span class="mono">6 STEPS</span></a>
+                <a class="menu-link" href="#renew"><span>02. ขั้นตอนต่ออายุ VPS</span><span class="mono">6 STEPS</span></a>
+                <a class="menu-link" href="#support"><span>03. ขั้นตอนแจ้งปัญหา</span><span class="mono">5 STEPS</span></a>
+                <a class="menu-link" href="#security"><span>ข้อควรระวังความปลอดภัย</span><span class="mono">SECURITY</span></a>
+                <a class="menu-link" href="#templates"><span>ตัวอย่างข้อความเปิด Ticket</span><span class="mono">COPY</span></a>
+                <a class="menu-link" href="#contact"><span>ติดต่อทีมงาน</span><span class="mono">DISCORD ↗</span></a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <div class="w hero">
+      <div class="kick">
+        <span>MICROBOX — RESOURCES</span>
+        <span class="bar"></span>
+        <span>GUIDE &amp; WORKFLOW</span>
+      </div>
+      <h1>ศูนย์รวมขั้นตอน<br />และคู่มือการใช้งาน</h1>
+      <p class="hero-sub">
+        คู่มือสำหรับลูกค้า <strong>MicroBox Cloud VPS</strong> ครอบคลุมตั้งแต่การสั่งเช่าเครื่องใหม่
+        การต่ออายุ การแจ้งปัญหาทางเทคนิค ไปจนถึงข้อควรระวังด้านความปลอดภัย — สามารถกดติ๊กแต่ละขั้นตอนเพื่อติดตามความคืบหน้าได้ทันที
+      </p>
+      <div class="hero-actions">
+        <a href="https://discord.gg/s73KRXjuTu" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          เปิด Ticket ผ่าน Discord ↗
+        </a>
+        <a href="#start" class="btn btn-secondary">
+          เริ่มอ่านคู่มือ <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Quick Index Tiles -->
+      <div class="index-grid" style="margin-top: 52px;">
+        <a href="#start" class="index-tile">
+          <div class="index-tile-top">
+            <span class="mono">01 — SETUP</span>
+            <span class="mono">↗</span>
+          </div>
+          <div>
+            <div class="index-tile-title">เริ่มต้นใช้งาน VPS</div>
+            <p class="index-tile-desc">6 ขั้นตอนสำหรับสั่งเช่า ชำระเงิน และรับข้อมูลเข้าใช้งาน</p>
+          </div>
+        </a>
+
+        <a href="#renew" class="index-tile">
+          <div class="index-tile-top">
+            <span class="mono">02 — RENEWAL</span>
+            <span class="mono">↗</span>
+          </div>
+          <div>
+            <div class="index-tile-title">ขั้นตอนต่ออายุ VPS</div>
+            <p class="index-tile-desc">ต่ออายุผ่าน Ticket เดิม รวดเร็วและข้อมูลต่อเนื่อง</p>
+          </div>
+        </a>
+
+        <a href="#support" class="index-tile">
+          <div class="index-tile-top">
+            <span class="mono">03 — SUPPORT</span>
+            <span class="mono">↗</span>
+          </div>
+          <div>
+            <div class="index-tile-title">ขั้นตอนแจ้งปัญหา</div>
+            <p class="index-tile-desc">แนวทางเตรียมข้อมูล IP และ Error เพื่อให้ทีมงานช่วยได้ไว</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Interactive Progress Strip -->
+      <div class="progress-strip" aria-live="polite">
+        <div class="progress-meta">
+          <span class="mono" id="overallLabel">PROGRESS: 0 / 17</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="overallFill"></div>
+          </div>
+        </div>
+        <button type="button" id="resetChecks" class="text-btn">รีเซ็ตการติ๊กทั้งหมด</button>
+      </div>
+    </div>
+
+    <!-- Section 01: เริ่มต้นใช้งาน VPS -->
+    <section id="start" class="block rv">
+      <div class="w">
+        <div class="kick">
+          <span>01</span>
+          <span class="bar"></span>
+          <span>GETTING STARTED</span>
+        </div>
+        <div class="section-head">
+          <div>
+            <h2>เริ่มต้นใช้งาน VPS</h2>
+            <p>สำหรับลูกค้าใหม่หรือผู้ที่ต้องการสั่งเช่าเครื่องเพิ่มเติม กดคลิกที่การ์ดแต่ละขั้นตอนเพื่อทำเครื่องหมายเมื่อดำเนินการแล้ว</p>
+          </div>
+          <div class="section-counter" id="count-start">เสร็จแล้ว 0 / 6</div>
+        </div>
+
+        <div class="steps-grid" id="grid-start"></div>
+      </div>
+    </section>
+
+    <!-- Section 02: ขั้นตอนต่ออายุ VPS -->
+    <section id="renew" class="block rv">
+      <div class="w">
+        <div class="kick">
+          <span>02</span>
+          <span class="bar"></span>
+          <span>RENEWAL PROCESS</span>
+        </div>
+        <div class="section-head">
+          <div>
+            <h2>ขั้นตอนต่ออายุ VPS</h2>
+            <p>แนะนำให้ดำเนินการใน Ticket เดิมเพื่อให้ทีมงานตรวจสอบประวัติเครื่องและแพ็กเกจได้ทันที</p>
+          </div>
+          <div class="section-counter" id="count-renew">เสร็จแล้ว 0 / 6</div>
+        </div>
+
+        <div class="steps-grid" id="grid-renew"></div>
+      </div>
+    </section>
+
+    <!-- Section 03: ขั้นตอนแจ้งปัญหา -->
+    <section id="support" class="block rv">
+      <div class="w">
+        <div class="kick">
+          <span>03</span>
+          <span class="bar"></span>
+          <span>ISSUE REPORTING</span>
+        </div>
+        <div class="section-head">
+          <div>
+            <h2>ขั้นตอนแจ้งปัญหา</h2>
+            <p>ระบุข้อมูลสำคัญให้ครบถ้วนตั้งแต่ข้อความแรก เพื่อลดระยะเวลาในการตรวจสอบและแก้ไข</p>
+          </div>
+          <div class="section-counter" id="count-support">เสร็จแล้ว 0 / 5</div>
+        </div>
+
+        <div class="steps-grid cols-5" id="grid-support"></div>
+      </div>
+    </section>
+
+    <!-- Section 04: ข้อควรระวัง (Inverted Dark Box matching MicroBox .hot) -->
+    <section id="security" class="block rv">
+      <div class="w">
+        <div class="security-box">
+          <div class="kick">
+            <span>04</span>
+            <span class="bar"></span>
+            <span>SECURITY WARNING</span>
+          </div>
+          <h2>ข้อควรระวังด้านความปลอดภัย</h2>
+          <p style="color: var(--hot-mut); max-width: 640px; margin-bottom: 0;">
+            โปรดรักษาข้อมูลสำคัญของเซิร์ฟเวอร์และบัญชีผู้ใช้งานไว้เป็นความลับเสมอ ทีมงานจะไม่ขอรหัสผ่านหรือ OTP จากคุณโดยไม่จำเป็น
+          </p>
+
+          <div class="security-grid">
+            <div class="security-item">
+              <span class="mono">RULE 01</span>
+              <h3>ห้ามเปิดเผยรหัสผ่านหรือ Private Key</h3>
+              <p>ไม่ควรส่งรหัสผ่าน Root, SSH Private Key หรือข้อมูลสำคัญไว้ในห้องสาธารณะหรือส่งให้บุคคลที่สาม</p>
+            </div>
+            <div class="security-item">
+              <span class="mono">RULE 02</span>
+              <h3>ห้ามส่ง OTP ให้บุคคลอื่น</h3>
+              <p>รหัสผ่านใช้ครั้งเดียว (OTP) ใช้สำหรับยืนยันตัวตนของคุณเท่านั้น ห้ามแจ้งต่อบุคคลอื่นทุกกรณี</p>
+            </div>
+            <div class="security-item">
+              <span class="mono">RULE 03</span>
+              <h3>ควรสำรองข้อมูลสำคัญเป็นประจำ</h3>
+              <p>จัดเก็บไฟล์สำคัญหรือฐานข้อมูลสำรองไว้ภายนอกเครื่องอย่างสม่ำเสมอ เพื่อป้องกันความเสี่ยงจากเหตุไม่คาดคิด</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: ตัวอย่างข้อความสำหรับส่งใน Ticket -->
+    <section id="templates" class="block rv">
+      <div class="w">
+        <div class="kick">
+          <span>05</span>
+          <span class="bar"></span>
+          <span>QUICK TEMPLATES</span>
+        </div>
+        <div class="section-head">
+          <div>
+            <h2>ตัวอย่างข้อความเปิด Ticket</h2>
+            <p>กดขยายหัวข้อที่ต้องการแล้วคัดลอกแบบฟอร์มไปปรับแก้และส่งใน Ticket ได้ทันที</p>
+          </div>
+        </div>
+
+        <div class="doc-list">
+          <details class="doc" open>
+            <summary>สั่งเช่า VPS ใหม่</summary>
+            <div class="doc-body">
+              <p>คัดลอกข้อความด้านล่างเพื่อส่งใน Ticket ใหม่</p>
+              <pre class="template-code" id="tpl-order">สวัสดีครับ ต้องการสั่งเช่า MicroBox Cloud VPS
+- แพ็กเกจที่ต้องการ: [ระบุชื่อแพ็กเกจ]
+- ระยะเวลาที่เช่า: [เช่น 1 เดือน / 3 เดือน]
+- ระบบปฏิบัติการ (OS): [เช่น Ubuntu 22.04 / Windows Server]</pre>
+              <button type="button" class="copy-btn" data-copy="tpl-order">คัดลอกข้อความ</button>
+            </div>
+          </details>
+
+          <details class="doc">
+            <summary>แจ้งขอต่ออายุ VPS (Ticket เดิม)</summary>
+            <div class="doc-body">
+              <p>ส่งใน Ticket เดิมที่เคยเปิดไว้ตอนสั่งเช่าเครื่อง</p>
+              <pre class="template-code" id="tpl-renew">สวัสดีครับ ขอต่ออายุ VPS ครับ
+- IP Address: [ระบุ IP ของเครื่อง]
+- แพ็กเกจที่ต้องการ: [เดิม / อัปเกรดเป็น...]
+- ระยะเวลาที่ต้องการต่ออายุ: [ระบุจำนวนเดือน]</pre>
+              <button type="button" class="copy-btn" data-copy="tpl-renew">คัดลอกข้อความ</button>
+            </div>
+          </details>
+
+          <details class="doc">
+            <summary>แจ้งปัญหาการใช้งาน (Ticket เดิม)</summary>
+            <div class="doc-body">
+              <p>แนบภาพหน้าจอหรือข้อความ Error เพิ่มเติมหากมี</p>
+              <pre class="template-code" id="tpl-support">สวัสดีครับ ขอแจ้งปัญหาการใช้งาน VPS
+- IP Address: [ระบุ IP ของเครื่อง]
+- รายละเอียดปัญหาที่พบ: [อธิบายอาการ]
+- ข้อความ Error / ภาพหน้าจอ: [แนบเพิ่มเติมถ้ามี]</pre>
+              <button type="button" class="copy-btn" data-copy="tpl-support">คัดลอกข้อความ</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Missing Ticket -->
+    <section id="contact" class="block rv">
+      <div class="w">
+        <div class="contact-card">
+          <div class="contact-copy">
+            <div class="mono" style="margin-bottom: 10px;">NEED ASSISTANCE?</div>
+            <h2>หากไม่พบ Ticket เดิม</h2>
+            <p>กรุณาติดต่อทีมงานเพื่อขอความช่วยเหลือในการค้นหาประวัติหรือเปิดช่องทางประสานงานใหม่</p>
+          </div>
+          <div class="contact-actions">
+            <a href="https://discord.gg/s73KRXjuTu" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              ติดต่อผ่าน Discord ↗
+            </a>
+            <a href="mailto:microboxvps@gmail.com" class="btn btn-secondary">
+              ส่งอีเมล <span class="arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="w foot-grid">
+      <div>
+        <div class="mono">MICROBOX CLOUD VPS · BKK / TH · © 2026</div>
+        <p class="foot-tagline">Your Server. Your Control.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://microbox-vps.github.io/" target="_blank" rel="noopener noreferrer">หน้าเว็บไซต์หลัก ↗</a>
+        <a href="https://discord.gg/s73KRXjuTu" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        <a href="mailto:microboxvps@gmail.com">microboxvps@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const GUIDE_DATA = {
+      start: [
+        { num: "01", title: "เปิด Ticket เพื่อสั่งเช่า VPS", note: "เริ่มเปิด Ticket ในช่องทางติดต่อของ MicroBox เพื่อบันทึกคำสั่งซื้อ" },
+        { num: "02", title: "แจ้งแพ็กเกจที่ต้องการ", note: "ระบุแพ็กเกจหรือสเปกที่คุณเลือกใช้งานให้ชัดเจน" },
+        { num: "03", title: "ชำระเงินตามรายละเอียด", note: "ตรวจสอบยอดและช่องทางชำระเงินที่ทีมงานแจ้งใน Ticket" },
+        { num: "04", title: "ส่งหลักฐานการชำระเงิน", note: "แนบสลิปหรือหลักฐานการโอนเงินกลับเข้ามาใน Ticket เดิม" },
+        { num: "05", title: "รอรับข้อมูล VPS จากทีมงาน", note: "ทีมงานจะตรวจสอบยอดและจัดเตรียมข้อมูลเข้าใช้งานส่งให้" },
+        { num: "06", title: "เชื่อมต่อและเริ่มใช้งาน", note: "ใช้ข้อมูลที่ได้รับเชื่อมต่อเซิร์ฟเวอร์และเริ่มตั้งค่างานของคุณ" }
+      ],
+      renew: [
+        { num: "01", title: "เข้าไปที่ Ticket เดิมที่เคยเปิดไว้", note: "ใช้ห้อง Ticket เดิมที่สั่งเช่าเพื่อให้ตรวจสอบข้อมูลต่อเนื่อง" },
+        { num: "02", title: "แจ้งความประสงค์ขอต่ออายุ VPS", note: "ส่งข้อความแจ้งทีมงานว่าต้องการต่ออายุเครื่องปัจจุบัน" },
+        { num: "03", title: "ระบุแพ็กเกจและระยะเวลาที่ต้องการ", note: "แจ้งว่าต้องการใช้แพ็กเกจเดิมหรือปรับเปลี่ยน พร้อมจำนวนเดือน" },
+        { num: "04", title: "รอทีมงานแจ้งยอดชำระ", note: "ตรวจสอบสรุปยอดและรายละเอียดการโอนจากเจ้าหน้าที่" },
+        { num: "05", title: "ชำระเงินและส่งหลักฐาน", note: "ดำเนินการชำระเงินและแนบหลักฐานกลับใน Ticket เดิม" },
+        { num: "06", title: "รอทีมงานยืนยันการต่ออายุ", note: "เมื่อตรวจสอบเรียบร้อย ทีมงานจะยืนยันวันใช้งานรอบใหม่ให้ทราบ" }
+      ],
+      support: [
+        { num: "01", title: "เข้าไปที่ Ticket เดิมที่เคยเปิดไว้", note: "ติดต่อผ่าน Ticket เดิมเพื่อให้ทีมงานดูประวัติเครื่องได้ทันที" },
+        { num: "02", title: "แจ้งรายละเอียดปัญหาที่พบ", note: "อธิบายอาการและช่วงเวลาที่เริ่มพบปัญหาอย่างชัดเจน" },
+        { num: "03", title: "ระบุ IP Address ของ VPS", note: "แจ้งหมายเลข IP ของเครื่องที่มีปัญหาเพื่อให้ค้นหาได้ตรงจุด" },
+        { num: "04", title: "แนบภาพหน้าจอหรือข้อความ Error (ถ้ามี)", note: "ภาพหรือ Log ข้อผิดพลาดช่วยให้วิเคราะห์สาเหตุได้เร็วขึ้น" },
+        { num: "05", title: "รอทีมงานตรวจสอบและให้ความช่วยเหลือ", note: "เจ้าหน้าที่จะตรวจสอบสถานะและตอบกลับแนวทางแก้ไขใน Ticket" }
+      ]
+    };
+
+    const STORAGE_KEY = "microbox_resources_state_v1";
+    const THEME_KEY = "microbox_resources_theme_v1";
+
+    let checkedMap = {};
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) checkedMap = JSON.parse(saved) || {};
+    } catch (e) {
+      checkedMap = {};
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+      } catch (e) {
+        // Ignore storage errors inside restricted contexts
+      }
+    }
+
+    function renderGroup(groupKey, gridId, counterId) {
+      const grid = document.getElementById(gridId);
+      const items = GUIDE_DATA[groupKey];
+      grid.innerHTML = "";
+
+      items.forEach((item, idx) => {
+        const key = `${groupKey}_${item.num}`;
+        const done = Boolean(checkedMap[key]);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `step-card${done ? " is-done" : ""}`;
+        btn.style.setProperty("--stagger", `${idx * 65}ms`);
+        btn.setAttribute("aria-pressed", done ? "true" : "false");
+        btn.innerHTML = `
+          <div class="step-card-top">
+            <span class="mono">STEP ${item.num}</span>
+            <span class="check-box" aria-hidden="true">${done ? "✓" : ""}</span>
+          </div>
+          <div>
+            <div class="step-title">${item.title}</div>
+            <p class="step-note">${item.note}</p>
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          checkedMap[key] = !checkedMap[key];
+          saveState();
+          renderAll();
+        });
+        grid.appendChild(btn);
+      });
+
+      // Add a helpful companion card to complete the 3-column grid for 5-step support section
+      if (groupKey === "support") {
+        const spacer = document.createElement("div");
+        spacer.className = "step-card-spacer";
+        spacer.innerHTML = `
+          <span class="mono" style="margin-bottom: 10px;">TIP</span>
+          <div style="font-size: 16px; font-weight: 500; margin-bottom: 6px;">ไม่พบ Ticket เดิม?</div>
+          <p class="step-note" style="margin-bottom: 14px;">ติดต่อทีมงานผ่าน Discord หรืออีเมลเพื่อขอความช่วยเหลือในการค้นหาข้อมูล</p>
+          <a href="#contact" class="mono" style="color: var(--fg); text-decoration: underline;">ไปที่ช่องทางติดต่อ ↓</a>
+        `;
+        grid.appendChild(spacer);
+      }
+
+      const doneCount = items.filter((item) => checkedMap[`${groupKey}_${item.num}`]).length;
+      document.getElementById(counterId).textContent = `เสร็จแล้ว ${doneCount} / ${items.length}`;
+    }
+
+    function updateOverallProgress() {
+      const total = GUIDE_DATA.start.length + GUIDE_DATA.renew.length + GUIDE_DATA.support.length;
+      let done = 0;
+      ["start", "renew", "support"].forEach((g) => {
+        GUIDE_DATA[g].forEach((item) => {
+          if (checkedMap[`${g}_${item.num}`]) done += 1;
+        });
+      });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById("overallLabel").textContent = `PROGRESS: ${done} / ${total} (${pct}%)`;
+      document.getElementById("overallFill").style.width = `${pct}%`;
+    }
+
+    function renderAll() {
+      renderGroup("start", "grid-start", "count-start");
+      renderGroup("renew", "grid-renew", "count-renew");
+      renderGroup("support", "grid-support", "count-support");
+      updateOverallProgress();
+    }
+
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (e) {}
+    }
+
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === "dark" || savedTheme === "light") {
+        applyTheme(savedTheme);
+      }
+    } catch (e) {}
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      const next = current === "dark" ? "light" : "dark";
+      themeToggle.classList.remove("spinning");
+      void themeToggle.offsetWidth;
+      themeToggle.classList.add("spinning");
+      applyTheme(next);
+    });
+
+    // Close hamburger dropdown on link click
+    const navMenu = document.getElementById("navMenu");
+    document.querySelectorAll(".menu-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        navMenu.removeAttribute("open");
+      });
+    });
+
+    // Reset button
+    document.getElementById("resetChecks").addEventListener("click", () => {
+      checkedMap = {};
+      saveState();
+      renderAll();
+      showToast("รีเซ็ตสถานะการติ๊กทั้งหมดแล้ว");
+    });
+
+    // Toast helper
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    // Copy template helper with execCommand fallback
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-copy");
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        copyText(el.textContent).then(() => {
+          showToast("คัดลอกข้อความแล้ว");
+          const prev = btn.textContent;
+          btn.textContent = "คัดลอกแล้ว ✓";
+          setTimeout(() => {
+            btn.textContent = prev;
+          }, 1600);
+        });
+      });
+    });
+
+    // Scroll reveal matching MicroBox
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll(".rv").forEach((el) => observer.observe(el));
+
+    // Smooth scroll progress bar (rAF throttled)
+    const scrollProgress = document.getElementById("scrollProgress");
+    let scrollTicking = false;
+    function updateScrollProgress() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      if (scrollProgress) scrollProgress.style.width = `${pct}%`;
+      scrollTicking = false;
+    }
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateScrollProgress);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+    updateScrollProgress();
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
